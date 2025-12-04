@@ -1,6 +1,11 @@
 window.addEventListener('load', function () {
     const configDataTable = {
         responsive: true,
+        info: false, // 🔴 Oculta el texto de información
+        lengthMenu: false, // 🔴 Oculta el texto de información
+        search: false, // 🔴 Oculta el texto de información
+        emptyTable: "", // 🔴 no mostrar nada cuando esté vacía
+        zeroRecords: "", // 🔴 no mostrar nada cuando no haya coincidencias
         language: {
             decimal: ",",
             thousands: ".",
@@ -11,8 +16,7 @@ window.addEventListener('load', function () {
             infoEmpty: "Mostrando 0 a 0 de 0 entradas",
             infoFiltered: "(filtrado de _MAX_ entradas totales)",
             loadingRecords: "Cargando...",
-            zeroRecords: "No se encontraron registros coincidentes",
-            emptyTable: "No hay datos disponibles en la tabla",
+
             paginate: { first: "«", previous: "‹", next: "›", last: "»" },
             aria: { sortAscending: ": activar para ordenar ascendente", sortDescending: ": activar para ordenar descendente" }
         }

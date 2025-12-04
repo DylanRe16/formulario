@@ -5,6 +5,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\InicioController;
 use App\Http\Controllers\ContraseñaController;
 use App\Http\Controllers\PreguntasController;
+use App\Http\Controllers\AsambleamsController;
 use App\Http\Controllers\PDFController;
 
 // Rutas públicas
@@ -33,9 +34,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     // Página inicio
-    Route::get('/inicio', function () {
-        return view('modulos.users.inicio');
-    })->name('inicio');
+    Route::get('/ams', [AsambleamsController::class, 'index'])->name('inicio');
 
     // Contraseña
 
@@ -86,3 +85,4 @@ require __DIR__ . '/prototipo.php';
 require __DIR__ . '/almacen.php';
 require __DIR__ . '/ccombatiente.php';
 require __DIR__ . '/cnconstituyente/web.php';
+require __DIR__ . '/asambleams.php';

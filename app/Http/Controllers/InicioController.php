@@ -63,18 +63,31 @@ class InicioController extends Controller
             return redirect()->back()->with('error', 'Usuario no encontrado, por favor verifique su cédula y nacionalidad')->withInput();
         }
 
+
         Log::info('Resultado de consulta:', ['user' => $user]);
         //return $user;
 
         // Verificar la contraseña
         if (is_null($user->sclave)) {
-            return redirect()->route('registro-show')->with('error', 'Por favor cree una nueva contraseña')->with('ced_afiliado', $cedula)->withInput();
+            return redirect()
+                ->route('registro-index', ['cedula' => $user->cedula])
+                ->with([
+                    'error'        => 'Por favor cree una nueva contraseña',
+                ])
+            ;
         }
         // return $password."<br>". Hash::make($password)."<br>". Hash::make($user->sclave);
         if (!Hash::check($password, $user->sclave)) {
             // Log::warning("Contraseña incorrecta para usuario con cédula: $cedula");
             return redirect()->back()->with('error', 'Contraseña incorrecta, por favor intente nuevamente')->withInput();
         }
+        $verificar_rol = DB::connection('bd4')->table('personales_rol')->where('personales_cedula', $user->cedula)->whereIn('rol_id', [61, 62])->get();
+        //return $verificar_rol;
+
+        if (!$verificar_rol) {
+            return redirect()->back()->with('error', 'El usuario no tiene un rol asignado, por favor contacte al administrador')->withInput();
+        }
+        // Autenticar al usuario
         Auth::login($user);
 
         // Regenerar sesión

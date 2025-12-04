@@ -69,12 +69,12 @@ return [
     |
     */
 
-    'logo' => '<b>MPPPST</b>',
-    'logo_img' => 'vendor/adminlte/dist/img/AdminLTELogo.png',
-    'logo_img_class' => 'brand-image img-circle elevation-3',
-    'logo_img_xl' => null,
-    'logo_img_xl_class' => 'brand-image-xs',
-    'logo_img_alt' => 'Admin Logo',
+    'logo' => '<b>AMS</b>',
+    // 'logo_img' => 'vendor/adminlte/dist/img/AdminLTELogo.png',
+    // 'logo_img_class' => 'brand-image img-circle elevation-3',
+    // 'logo_img_xl' => null,
+    // 'logo_img_xl_class' => 'brand-image-xs',
+    // 'logo_img_alt' => 'Admin Logo',
 
     /*
     |--------------------------------------------------------------------------
@@ -196,7 +196,7 @@ return [
     |
     */
 
-'classes_body' => 'sidebar-collapse',
+    'classes_body' => 'sidebar-collapse',
     'classes_brand' => 'bg-primary',
     'classes_brand_text' => '',
     'classes_content_wrapper' => '',
@@ -337,11 +337,11 @@ return [
             'label_color' => 'success',
         ], */
         /* ['header' => 'account_settings'], */
-        [
-            'text' => 'profile',
-            'icon' => 'fas fa-fw fa-user',
-            'url' => 'perfil',
-        ],
+        // [
+        //     'text' => 'profile',
+        //     'icon' => 'fas fa-fw fa-user',
+        //     'url' => 'perfil',
+        // ],
 
         /* [
             'text' => 'multilevel',
@@ -381,70 +381,70 @@ return [
                 ],
             ],
         ], */
-        ['header' => 'MODULOS'],
-        [
-            'text' => 'C.Combatiente',
-            'url' => '/ccombatiente',
-            'icon' => 'fas fa-fw bi-person-arms-up',
-        ],
+        ['header' => 'MODULO'],
+        // [
+        //     'text' => 'C.Combatiente',
+        //     'url' => '/ccombatiente',
+        //     'icon' => 'fas fa-fw bi-person-arms-up',
+        // ],
 
-        [
-            'text' => 'Registrar',
-            'topnav' => true,
-            'icon' => 'fas fa-fw',
-            'classes' => 'opciones-ccombatiente',
-            'url'  => '/ccombatiente/registrar',
-            /* 'submenu' => [
-                [
-                    'text' => 'Registrar',
-                    'url'  => '/ccombatiente/registrar',
-                ],
-                [
-                    'text' => 'Reportes',
-                    'url'  => 'ccombatiente-reportes',
-                ],
-            ], */
-        ],
-        [
-            'text' => 'Reportes',
-            'topnav' => true,
-            'icon' => 'fas fa-fw',
-            'classes' => 'opciones-ccombatiente',
-            'url'  => '/ccombatiente/reporte',
-        ],
-        [
-            'text' => 'Mantenimiento',
-            'topnav' => true,
-            'url' => '#ccombatiente-mantenimiento',
+        // [
+        //     'text' => 'Registrar',
+        //     'topnav' => true,
+        //     'icon' => 'fas fa-fw',
+        //     'classes' => 'opciones-ccombatiente',
+        //     'url'  => '/ccombatiente/registrar',
+        //     /* 'submenu' => [
+        //         [
+        //             'text' => 'Registrar',
+        //             'url'  => '/ccombatiente/registrar',
+        //         ],
+        //         [
+        //             'text' => 'Reportes',
+        //             'url'  => 'ccombatiente-reportes',
+        //         ],
+        //     ], */
+        // ],
+        // [
+        //     'text' => 'Reportes',
+        //     'topnav' => true,
+        //     'icon' => 'fas fa-fw',
+        //     'classes' => 'opciones-ccombatiente',
+        //     'url'  => '/ccombatiente/reporte',
+        // ],
+        // [
+        //     'text' => 'Mantenimiento',
+        //     'topnav' => true,
+        //     'url' => '#ccombatiente-mantenimiento',
 
-            'icon' => 'fas fa-fw',
-            'classes' => 'opciones-ccombatiente',
-            'submenu' => [
-                [
-                    'text' => 'Catalogos',
-                    'icon' => 'fas fa-fw',
-                    'classes' => 'opciones-ccombatiente',
-                    'submenu' => [
-                        [
-                            'text' => 'Comuna',
-                            'url'  => '/ccombatiente/mantenimiento/catalogos/comunas',
-                            'icon' => 'fas fa-fw',
-                        ],
-                        [
-                            'text' => 'Rango',
-                            'url'  => '/ccombatiente/mantenimiento/catalogos/registro-rango',
-                            'icon' => 'fas fa-fw',
-                        ],
-                    ],
-                ],
-                [
-                    'text' => 'Usuarios',
-                    'url'  => '/ccombatiente/mantenimiento/usuarios',
-                    'icon' => 'fas fa-fw',
-                ],
-            ]
-        ],
-      
+        //     'icon' => 'fas fa-fw',
+        //     'classes' => 'opciones-ccombatiente',
+        //     'submenu' => [
+        //         [
+        //             'text' => 'Catalogos',
+        //             'icon' => 'fas fa-fw',
+        //             'classes' => 'opciones-ccombatiente',
+        //             'submenu' => [
+        //                 [
+        //                     'text' => 'Comuna',
+        //                     'url'  => '/ccombatiente/mantenimiento/catalogos/comunas',
+        //                     'icon' => 'fas fa-fw',
+        //                 ],
+        //                 [
+        //                     'text' => 'Rango',
+        //                     'url'  => '/ccombatiente/mantenimiento/catalogos/registro-rango',
+        //                     'icon' => 'fas fa-fw',
+        //                 ],
+        //             ],
+        //         ],
+        //         [
+        //             'text' => 'Usuarios',
+        //             'url'  => '/ccombatiente/mantenimiento/usuarios',
+        //             'icon' => 'fas fa-fw',
+        //         ],
+        //     ]
+        // ],
+
 
 
         /*  [
@@ -469,11 +469,15 @@ return [
         ], */
 
         [
-            'text' => 'C.N. Constituyente',
-            'url' => '/cnconstituyente',
+            'text' => 'Asamblea M. S.',
+            'url' => '/ams',
             'icon' => 'bi bi-buildings-fill',
         ],
-
+        [
+            'text' => 'Reportes',
+            'url' => '/reportes',
+            'icon' => 'bi bi-file-earmark-spreadsheet-fill',
+        ],
         // [
         //     'text' => 'Registrar',
         //     'topnav' => true,
@@ -513,17 +517,17 @@ return [
     |
     */
 
-    'filters' => [
-        JeroenNoten\LaravelAdminLte\Menu\Filters\GateFilter::class,
-        JeroenNoten\LaravelAdminLte\Menu\Filters\HrefFilter::class,
-        JeroenNoten\LaravelAdminLte\Menu\Filters\SearchFilter::class,
-        JeroenNoten\LaravelAdminLte\Menu\Filters\ActiveFilter::class,
-        JeroenNoten\LaravelAdminLte\Menu\Filters\ClassesFilter::class,
-        JeroenNoten\LaravelAdminLte\Menu\Filters\LangFilter::class,
-        JeroenNoten\LaravelAdminLte\Menu\Filters\DataFilter::class,
-        App\Menu\Filters\ModulosFilter::class, // <-- Agrega esta línea
+    // 'filters' => [
+    //     JeroenNoten\LaravelAdminLte\Menu\Filters\GateFilter::class,
+    //     JeroenNoten\LaravelAdminLte\Menu\Filters\HrefFilter::class,
+    //     JeroenNoten\LaravelAdminLte\Menu\Filters\SearchFilter::class,
+    //     JeroenNoten\LaravelAdminLte\Menu\Filters\ActiveFilter::class,
+    //     JeroenNoten\LaravelAdminLte\Menu\Filters\ClassesFilter::class,
+    //     JeroenNoten\LaravelAdminLte\Menu\Filters\LangFilter::class,
+    //     JeroenNoten\LaravelAdminLte\Menu\Filters\DataFilter::class,
+    //     App\Menu\Filters\ModulosFilter::class, // <-- Agrega esta línea
 
-    ],
+    // ],
 
     /*
     |--------------------------------------------------------------------------

@@ -33,107 +33,91 @@
 </style>
 
 <div class="container d-flex align-items-center">
-    <div class="card p-4 rounded-4 shadow-sm" style="max-width: 400px; min-width: 300px; margin-top: 30px;">
-        <!-- <div class="card caja">
-                <div class="caja_trasera-register d-flex justify-content-center flex-column">
-                    <h3 tabindex="16" class="balc">¿Aún no te encuentras registrado?</h3><br>
-                    <a href="{{ route('registro-index') }}">
-                        <button tabindex="18" id="btn_registrarse" class="buttom" style="font-size: 16px; background-color: #fff; color: #46A2FD; font-weight: bold;" onmouseover="this.style.color='#fff'; this.style.backgroundColor='rgba(0, 128, 255, 0.5)';" onmouseout="this.style.color='#46A2FD'; this.style.backgroundColor='#fff';">Regístrate</button>
-                    </a>
-                </div>
-            </div> -->
+    <div class="card p-4 rounded-4 shadow-sm" style="max-width: 550px; min-width: 500px;height: auto; margin-top: 30px;">
+
 
         <div class="col-sm-6 caja2">
-            <div class="card-body">
-                <div class="text-center h1 mb-4">
-                    <img src="{{ url('img/Sigla_logo.png') }}" alt="Logo CPTT" width="60%" style="margin-bottom: 15px;" class="img-logo">
-                    <!--  <div class="font-weight-bold text-primary">
-                        <h4 style="font-size: calc(1.300rem + 0.3vw);">Bienvenido</h4>
-                    </div> -->
-                    <div style="color: #004B9D;">
-                        <h4 style="font-size: calc(1.650rem + 0.3vw);"><b>Inicia tu Sesión</b></h4>
+        </div>
+        <div class="card-body">
+            <div class="text-center h1 mb-4">
+
+                <div class="font-weight-bold text-primary p-1">
+                    <h4 style="font-size: calc(1.300rem + 0.3vw);" class="fw-bold fs-3">Asamblea Municipal Sectorial</h4>
+                </div>
+
+                <div class="p-1" style="color: #004B9D;">
+                    <h4 class="fs-5"><b>Inicia tu Sesión</b></h4>
+                </div>
+
+                <div class="requerido fs-6 fw-normal p-1">Campos obligatorios (*)</div>
+            </div>
+
+
+            @if ($errors->any())
+            <div class="alert alert-danger fs-6" id="alert">
+                @foreach ($errors->all() as $error)
+                <i class="bi bi-exclamation-triangle-fill"></i> {{ $error }} <br>
+                @endforeach
+            </div>
+            @endif
+
+            @if(session('success'))
+            <div class="alert alert-success fs-6" id="alert">
+                <i class="bi bi-shield-fill-check"></i> {{ session('success') }}
+            </div>
+            @elseif(session('error'))
+            <div class="alert alert-danger fs-6" id="alert">
+                <i class="bi bi-exclamation-triangle-fill"></i> {{ session('error') }}
+            </div>
+            @endif
+
+            <form method="POST" action="{{ route('ingresar') }}">
+                @csrf
+                <div class="row fs-6 px-3">
+                    <div class="form-label" style="color: #004B9D;">Documento de Identidad <span class="requerido">*</span></div>
+                    <div class="input-group mb-3">
+                        <select class="select" id="nacionalidad" name="nacionalidad">
+                            <option value="V" {{ old('nacionalidad') == 'V' ? 'selected' : '' }}>V</option>
+                            <option value="E" {{ old('nacionalidad') == 'E' ? 'selected' : '' }}>E</option>
+                            <option value="P" {{ old('nacionalidad') == 'P' ? 'selected' : '' }}>P</option>
+                        </select>
+                        <span style="width: 10px; "></span>
+                        <input type="text" class="form-control" id="num_cedula" name="ced_afiliado" placeholder="Nro. del documento" maxlength="8" value="{{ old('ced_afiliado') }}" required>
                     </div>
-                    <div class="requerido fs-6 fw-normal">Campos obligatorios (*)</div>
                 </div>
 
 
-                @if ($errors->any())
-                <div class="alert alert-danger fs-6" id="alert">
-                    @foreach ($errors->all() as $error)
-                    <i class="bi bi-exclamation-triangle-fill"></i> {{ $error }} <br>
-                    @endforeach
-                </div>
-                @endif
 
-                @if(session('success'))
-                <div class="alert alert-success fs-6" id="alert">
-                    <i class="bi bi-shield-fill-check"></i> {{ session('success') }}
-                </div>
-                @elseif(session('error'))
-                <div class="alert alert-danger fs-6" id="alert">
-                    <i class="bi bi-exclamation-triangle-fill"></i> {{ session('error') }}
-                </div>
-                @endif
+                <div class="row fs-6 px-3">
+                    <div class="fs-6 form-label" style="color: #004B9D;">Contraseña <span class="requerido">*</span></div>
+                    <div class="input-group">
+                        <input
+                            alt="Es obligatorio indicar su contraseña"
+                            type="password"
+                            class="form-control"
+                            title="Contraseña"
+                            placeholder="Ingrese su Contraseña *"
+                            name="password"
+                            id="password"
 
-                <form method="POST" action="{{ route('ingresar') }}">
-                    @csrf
-                    <div class="row fs-6 px-3">
-                        <div class="form-label" style="color: #004B9D;">Documento de Identidad <span class="requerido">*</span></div>
-                        <div class="input-group mb-3">
-                            <select class="select" id="nacionalidad" name="nacionalidad">
-                                <option value="V" {{ old('nacionalidad') == 'V' ? 'selected' : '' }}>V</option>
-                                <option value="E" {{ old('nacionalidad') == 'E' ? 'selected' : '' }}>E</option>
-                                <option value="P" {{ old('nacionalidad') == 'P' ? 'selected' : '' }}>P</option>
-                            </select>
-                            <span style="width: 10px; "></span>
-                            <input type="text" class="form-control" id="num_cedula" name="ced_afiliado" placeholder="Nro. del documento" maxlength="8" value="{{ old('ced_afiliado') }}" required>
-                        </div>
+                            required>
+                        <span>
+                            <i class="bi bi-eye-slash"></i>
+                        </span>
                     </div>
+                </div>
 
-
-
-                    <div class="row fs-6 px-3">
-                        <div class="fs-6 form-label" style="color: #004B9D;">Contraseña <span class="requerido">*</span></div>
-                        <div class="input-group">
-                            <input
-                                alt="Es obligatorio indicar su contraseña"
-                                type="password"
-                                class="form-control"
-                                title="Contraseña"
-                                placeholder="Ingrese su Contraseña *"
-                                name="password"
-                                id="password"
-
-                                required>
-                            <span>
-                                <i class="bi bi-eye-slash"></i>
-                            </span>
-                        </div>
-                    </div>
-
-                    <div class="sep"></div>
-
-                    <div class="row">
-                        <div class="col-sm-2"></div>
-                        <div class="col-sm-8 text-center">
-                            <button type="submit" class="btn btn-guardar fw-bold rounded-pill">Iniciar</button>
-                        </div>
-                        <div class="col-sm-2"></div>
-                    </div>
-                </form>
                 <div class="sep"></div>
 
                 <div class="row">
-                    <div class="col-sm-12 text-center">
-                        <a href="{{ route('clave-index') }}" class="text-decoration-none" style="font-size: 1rem;">¿Olvidaste tu contraseña?</a>
+                    <div class="col-sm-2"></div>
+                    <div class="col-sm-8 text-center">
+                        <button type="submit" class="btn btn-guardar fw-bold rounded-pill">Iniciar</button>
                     </div>
+                    <div class="col-sm-2"></div>
                 </div>
-                <div class="row">
-                    <div class="col-sm-12 text-center link-secondary" style="font-size: 13px;">
-                        <p>Para mayor información o asesoría contáctanos <i>soporte.sigla@mpppst.gob.ve</i></p>
-                    </div>
-                </div>
-            </div>
+            </form>
+
         </div>
     </div>
 </div>

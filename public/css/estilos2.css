@@ -7,12 +7,13 @@
 body {
     background-image: url("../img/fondo.png");
     background-color: #dddddd !important;
-    background-size: cover;
+    background-size: contain; /* 👈 Ajusta la imagen completa sin recortar */
     background-repeat: no-repeat;
-    background-position: center;
+    background-position: right; /* 👈 Siempre centrada */
     background-attachment: fixed;
     background-blend-mode: multiply;
 }
+
 .main-footer {
     position: fixed;
     bottom: 0;

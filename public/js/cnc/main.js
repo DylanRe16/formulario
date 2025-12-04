@@ -6,16 +6,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnBuscarPersona = document.getElementById('btnGetPerson');
     const inputNacionalidad = document.getElementById('snacionalidad');
     const inputDocumento = document.getElementById('ndocumento');
-
+    
     // const urlBaseEmpresa = "{{ url('cnconstituyente/getCompany') }}";
     const btnBuscarEmpresa = document.getElementById('btnGetCompany');
     const inputRif = document.getElementById('srif');
 
+    const containerPersona = document.getElementById('container_persona');
+
     const camposPersona = [
-        'sprimer_nombre',
-        'ssegundo_nombre',
-        'sprimer_apellido',
-        'ssegundo_apellido'
+        'primer_nombre',
+        'segundo_nombre',
+        'primer_apellido',
+        'segundo_apellido',
+        'sexo',
+        'fechanac'
     ];
 
     const camposEmpresa = [
@@ -139,14 +143,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
     
+
     async function buscarPersona() {
-        const snacionalidad = inputNacionalidad.value.trim();
+        // const snacionalidad = inputNacionalidad.value.trim();
         const ndocumento = inputDocumento.value.trim();
         const originalText = btnBuscarPersona.innerHTML;
 
         try {
             const queryParams = new URLSearchParams({
-                snacionalidad,
+                // snacionalidad,
                 ndocumento
             });
 
@@ -165,23 +170,39 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (json.success && json.persona) {
                 const persona = json.persona;
+                containerPersona.style.display = "block";
 
                 camposPersona.forEach(id => {
                     const campo = document.getElementById(id);
                     if (campo && persona[id] !== undefined) {
+                        // console.log("campo: ",campo);
                         campo.value = persona[id] ?? '';
                     }
                 });
 
+
+
                 Swal.fire({
-                    title: "Éxito!",
-                    text: "Persona encontrada correctamente!",
-                    icon: "success"
+                    toast: true,
+                    position: 'bottom-end',
+                    icon: 'success',
+                    title: json.message || 'Datos encontrados.',
+                    showConfirmButton: false,
+                    timer: 4000,
+                    timerProgressBar: true
                 });
 
                 // showToast('Persona encontrada correctamente.', 'success');
             } else {
                 limpiarCampos(camposPersona);
+                containerPersona.style.display = "block";
+                camposPersona.forEach(id => {
+                    const campo = document.getElementById(id);
+                    if (campo) {
+                        // console.log("campo: ",campo);
+                        campo.readOnly = false; 
+                    }
+                });
                 // alert(json.message || '');
                 Swal.fire({
                     toast: true,
@@ -198,6 +219,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (error) {
             console.error('Error al obtener los datos:', error);
             limpiarCampos(camposPersona);
+            containerPersona.style.display = "none";
             Swal.fire({
                 toast: true,
                 position: 'bottom-end',
@@ -219,4 +241,125 @@ document.addEventListener('DOMContentLoaded', () => {
     // 🔹 Asignar evento
     btnBuscarPersona.addEventListener('click', buscarPersona);
     // btnBuscarEmpresa.addEventListener('click', buscarEmpresa);
+
+
+
+
+    // todo: Logica para agregar maximo 3 personas y se muestre en la vista
+    const btnCargar = document.getElementById("btn-cargar");
+    const tableBody = document.querySelector("#myTable tbody");
+
+    // Array para almacenar las personas
+    let personas = [];
+
+    btnCargar.addEventListener("click", function () {
+        // Validar máximo 3 personas
+        if (personas.length >= 3) {
+            alert("Solo puedes cargar máximo 3 personas.");
+            return;
+        }
+
+        // Capturar valores
+        const persona = {
+            primer_nombre: document.getElementById("primer_nombre").value,
+            segundo_nombre: document.getElementById("segundo_nombre").value,
+            primer_apellido: document.getElementById("primer_apellido").value,
+            segundo_apellido: document.getElementById("segundo_apellido").value,
+            sexo: document.getElementById("sexo").value,
+            documento: document.getElementById("ndocumento").value // ejemplo: generar nro documento
+        };
+
+
+        // Validar que no se repita el documento
+        const existe = personas.some(p => p.documento === persona.documento);
+        if (existe) {
+            alert("El número de documento ya está registrado.");
+            return;
+        }
+
+        // Agregar al array
+        personas.push(persona);
+
+        // Insertar fila en la tabla
+    const row = document.createElement("tr");
+    row.dataset.doc = persona.documento; // 🔴 aquí guardamos el documento en la fila
+    row.innerHTML = `
+        <td>${personas.length}</td>
+        <td>${persona.documento}</td>
+        <td>${persona.primer_nombre} ${persona.segundo_nombre}</td>
+        <td>${persona.primer_apellido} ${persona.segundo_apellido}</td>
+        <td class="text-center">
+            <div class="d-flex justify-content-center gap-2">
+                <button type="button" class="btn btn-secondary btn-eliminar">Eliminar</button>
+            </div>
+        </td>
+    `;
+    tableBody.appendChild(row);
+    containerPersona.style.display = "none";
+
+        console.log("Personas cargadas:", personas);
+    });
+
+    // Delegación de eventos para eliminar
+    
+    tableBody.addEventListener("click", function (e) {
+        if (e.target.classList.contains("btn-eliminar")) {
+            const row = e.target.closest("tr");
+            const documento = row.dataset.doc; // ✅ obtenemos el documento exacto
+
+            // Eliminar del array (reasignando el resultado)
+            personas = personas.filter(p => p.documento !== documento);
+
+            // Eliminar la fila de la tabla
+            row.remove();
+
+            // Reordenar numeración
+            [...tableBody.rows].forEach((r, i) => {
+                r.cells[0].textContent = i + 1;
+            });
+
+            console.log("Personas después de eliminar:", personas);
+        }
+    });
+
+
+
+    const form = document.getElementById("form-ams");
+
+        form.addEventListener("submit", function (e) {
+                // Validar campos obligatorios
+            // e.preventDefault();
+            const camposObligatorios = ["estado", "municipio", "motor","srespuesta1","srespuesta2","srespuesta3"];
+            let valido = true;
+            let mensajes = [];
+
+            camposObligatorios.forEach(id => {
+                const campo = document.getElementById(id);
+                if (!campo.value.trim()) {
+                    valido = false;
+                    mensajes.push(`El campo ${id} es obligatorio`);
+                    campo.classList.add("is-invalid"); // opcional: marcar en rojo
+                } else {
+                    campo.classList.remove("is-invalid");
+                }
+            });
+
+            if (!valido) {
+                e.preventDefault(); // detener envío
+                alert(mensajes.join("\n"));
+                return;
+            }
+
+            // Convertir el array a JSON y guardarlo en el input oculto
+            document.getElementById("personasInput").value = JSON.stringify(personas);
+            
+
+            if(personas.length !== 3){
+                e.preventDefault(); // detener envío
+                alert("Debes registrar exactamente 3 delegados.");
+                return;
+            }
+        });
+
+
 });

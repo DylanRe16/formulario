@@ -112,4 +112,9 @@ class Siglas extends Authenticatable
     {
         return $this->belongsToMany(Rol::class, 'personales_rol', 'personales_cedula', 'rol_id')->wherePivot('nenabled', '1');
     }
+
+    public function estado()
+    {
+        return $this->hasOne(Estado::class, 'nentidad', 'nentidad_entidad');
+    }
 }

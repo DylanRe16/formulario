@@ -16,35 +16,38 @@ use Illuminate\Support\Facades\Auth;
 
 class BusquedaController extends Controller
 {
-    public function index()
+    public function index($cedula)
     {
-        return view('modulos.register.registro');
+        return view('modulos.register.registro2', ['cedula' => $cedula]);
     }
 
 
     // muestra la persona si se encuentra en saime
-    public function show(Request $request)
-    {
+    // public function show(Request $request, $cedula)
+    // {
 
-        $cedula = session('ced_afiliado');
+    //     //$cedula = session('ced_afiliado');
 
-        // Busca la persona en la base de datos
+    //     // Busca la persona en la base de datos
+    //     if (is_null($cedula) || !ctype_digit($cedula)) {
+    //         $cedula = $request->ndocumento;
+    //     }
+    //     //return $cedula;
+    //     $usuario = Siglas::where('cedula', $cedula)
+    //         ->first();
+    //     if (is_null($usuario->sclave)) {
+    //         // Validar la fecha de nacimiento
 
-        $usuario = Siglas::where('cedula', $cedula)
-            ->first();
 
-        if (is_null($usuario->sclave)) {
-            // Validar la fecha de nacimiento
+    //         $clave = $request->password;
+    //         // session()->forget('ced_afiliado');
 
-
-            $clave = $request->password;
-
-            // Si se encuentra la persona, redirige a la vista registro2
-            return view('modulos.register.registro2', ['cedula' => $cedula, 'clave' => $clave]);
-        } else {
-            return redirect()->route('registro-index')->with('error', 'La persona ya se encuentra registrada.');
-        }
-    }
+    //         // Si se encuentra la persona, redirige a la vista registro2
+    //         return view('modulos.register.registro2', ['cedula' => $cedula, 'clave' => $clave]);
+    //     } else {
+    //         return redirect()->route('registro-index')->with('error', 'La persona ya se encuentra registrada.');
+    //     }
+    // }
 
 
 
@@ -61,9 +64,10 @@ class BusquedaController extends Controller
                 'regex:/[@#$%^&*(),.?":{}|<>]/', // Al menos un carácter especial
                 'min:8', // Más de 10 caracteres
             ],
+            'password_confirmation' => 'required|same:password',
         ], [
             'password.*' => 'La contraseña debe cumplir con todos los requisitos especificados.',
-
+            'password_confirmation.same' => 'Las contrasenas no coinciden',
         ]);
 
 
@@ -73,7 +77,8 @@ class BusquedaController extends Controller
 
         $preguntas_seg = DB::connection('bd4')->table('tb_preguntas_seg')->get();
 
-        $clave = $request->password;
+        $sclave = trim($request->password);
+
         //$edad = $this->calcularEdad($request->dfecha_nacimiento);
 
 
@@ -81,8 +86,14 @@ class BusquedaController extends Controller
 
         // si persona esta en data Saime
         if ($persona) {
-            $persona->cedula = trim($request->ced_afiliado);
+            //$persona->cedula = trim($request->ced_afiliado);
+            //return $sclave;
+            $user = Siglas::where('cedula', $request->ndocumento)->first();
 
+            $user->sclave = Hash::make($sclave);
+
+
+            $user->save();
 
             // $fecha = $this->validarFecha($persona->fechanac);
 
@@ -93,20 +104,10 @@ class BusquedaController extends Controller
             }
  */
 
-            return view('modulos.register.registro3', [
-                'persona' => $request->ndocumento,
-                'clave' => $clave,
-                'preguntas_seg' => $preguntas_seg,
-            ]);
+            Auth::login($user);
+            return redirect()->route('inicio')->with('success', '¡Se ha registrado exitosamente!');
         } else {
-            $persona = $request->all();
-            // return $persona;
-            return view('modulos.register.registro3', [
-                'persona' => $request->ndocumento,
-                'clave' => $clave,
-                'preguntas_seg' => $preguntas_seg,
-
-            ]);
+            return redirect()->route('registro-index')->with('error', 'La persona no se encuentra registrada.');
         }
     }
 
@@ -115,11 +116,7 @@ class BusquedaController extends Controller
     {
 
         $sclave = trim($request->sclave);
-        // //return $data;
-        // $persona = Siglas::where('cedula', $request->ndocumento)->update([
-        //     'sclave' => Hash::make($sclave),
-        // ]);
-        // return $request->sclave;
+
 
         $user = Siglas::where('cedula', $request->ndocumento)->first();
 
