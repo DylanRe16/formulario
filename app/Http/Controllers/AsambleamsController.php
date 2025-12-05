@@ -20,18 +20,28 @@ class AsambleamsController extends Controller
 {
     public function index()
     {
-
+        // return Auth::user()->personaRol->first()->estado->sdescripcion;
+        $estado = Auth::user()->personaRol->first()->estado->sdescripcion ?? "Sin estado asignado";
+        
         $municipioMotores = MunicipioMotor::where('nusuario_creacion', Auth::user()->cedula)
             ->get();
         // return $municipioMotores;
-        return view('modulos.asambleams.index', compact('municipioMotores'));
+        return view('modulos.asambleams.index', compact('municipioMotores', 'estado'));
     }
 
     public function create()
     {
-        $estados = Estado::where('nenabled', 1)
-            ->where('nentidad', Auth::user()->nentidad_entidad)
+        $estado = Auth::user()->personaRol->first()->estado->nentidad;   
+
+        if($estado){
+            $estados = Estado::where('nenabled', 1)
+            ->where('nentidad', $estado)
             ->get();
+        } else {
+            $estados = Estado::where('nenabled', 1)
+            ->get();
+        }
+        
         $municipios = Municipio::where('nenabled', 1)->get();
         $parroquias = Parroquia::where('nenabled', 1)->get();
         $motores = Motor::where('nenabled', 1)->get();  //27 19

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Minpptrassi\Public\PersonaRol;
 use App\Models\Minpptrassi\Public\Rol;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
@@ -116,5 +117,10 @@ class Siglas extends Authenticatable
     public function estado()
     {
         return $this->hasOne(Estado::class, 'nentidad', 'nentidad_entidad');
+    }
+
+    public function personaRol(){
+        return $this->hasMany(PersonaRol::class, 'personales_cedula', 'cedula')
+                    ->whereIn('rol_id', [61,62]);
     }
 }

@@ -1,11 +1,11 @@
 window.addEventListener('load', function () {
     const configDataTable = {
         responsive: true,
-        info: false, // 🔴 Oculta el texto de información
-        lengthMenu: false, // 🔴 Oculta el texto de información
-        search: false, // 🔴 Oculta el texto de información
-        emptyTable: "", // 🔴 no mostrar nada cuando esté vacía
-        zeroRecords: "", // 🔴 no mostrar nada cuando no haya coincidencias
+        // info: false, // 🔴 Oculta el texto de información
+        // lengthMenu: false, // 🔴 Oculta el texto de información
+        // search: false, // 🔴 Oculta el texto de información
+        // emptyTable: "", // 🔴 no mostrar nada cuando esté vacía
+        // zeroRecords: "", // 🔴 no mostrar nada cuando no haya coincidencias
         language: {
             decimal: ",",
             thousands: ".",

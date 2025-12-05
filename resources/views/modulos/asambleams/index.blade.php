@@ -11,7 +11,7 @@
     <div class="card">
         <div class="card-header d-flex justify-content-between align-items-center">
             <h3 tabindex="16" class="card-title" style="color: #004B9D; cursor: default; font-size: 1.5rem; margin-bottom: 10px;">Bienvenido(a) {{ Auth::user()->primer_nombre }} {{ Auth::user()->primer_apellido }}</h3>
-            <div class="text-end text-secondary d-flex">{{ Auth::user()->estado->sdescripcion }}</div>
+            <div class="text-end text-secondary d-flex">{{ $estado }}</div>
         </div>
         <!-- /.card-header -->
         <!-- /.card-body -->
@@ -57,7 +57,14 @@
                                 <td>{{$mMotor->motor->sdescripcion}}</td>
                             </tr>
                         @empty
-                            No hay asambleas registradas.
+                            <tr class="odd">
+                                <td style="display: none"></td>
+                                <td valign="top" colspan="3" class="dataTables_empty">
+                                    No hay asambleas registradas.
+                                </td>
+                                <td style="display: none"></td>
+                            </tr>
+                            
                         @endforelse
                         </tbody>
                     </table>
