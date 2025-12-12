@@ -34,7 +34,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     // Página inicio
-    Route::get('/ams', [AsambleamsController::class, 'index'])->name('inicio');
+    Route::get('/aes', [AsambleamsController::class, 'index'])->name('inicio');
 
     // Contraseña
 

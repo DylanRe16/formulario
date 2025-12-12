@@ -94,7 +94,7 @@ class InicioController extends Controller
         $request->session()->regenerate();
 
         // Respuesta de éxito
-        return redirect()->route('inicio')->with('success', 'Bienvenido, ' . $user->sprimer_nombre . ' ' . $user->sprimer_apellido . '!');
+        return redirect()->route('inicio');
     }
 
     /**

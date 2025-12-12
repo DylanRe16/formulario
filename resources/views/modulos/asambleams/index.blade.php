@@ -1,13 +1,13 @@
 @extends('adminlte::page')
 @include('layouts.extenciones')
-@section('title', 'AMS')
+@section('title', 'AES')
 
 
 @section('content')
 
 <main class="container d-flex justify-content-center align-items-stretch flex-column p-4">
     {{-- @include('layouts.menu') --}}
-
+    @include('layouts.alertas')
     <div class="card">
         <div class="card-header d-flex justify-content-between align-items-center">
             <h3 tabindex="16" class="card-title" style="color: #004B9D; cursor: default; font-size: 1.5rem; margin-bottom: 10px;">Bienvenido(a) {{ Auth::user()->primer_nombre }} {{ Auth::user()->primer_apellido }}</h3>
@@ -36,7 +36,7 @@
             <div class="card-body">
 
                 <div class="text-end my-1">
-                    <a href="{{ route('asambleams.create') }}" class="btn btn-primary">Agregar</a>
+                    <a href="{{ route('asambleaes.create') }}" class="btn btn-primary">Agregar</a>
                 </div>
 
                 <div class="table-responsive" style="min-width: 325px;">
@@ -44,17 +44,17 @@
                         <thead class="table-primary">
                             <tr>
                                 <th>#</th>
-                                <th style="width: 300px">Municipio</th>
+                                <th style="width: 300px">Estado</th>
                                 <th>Motor</th>
                             </tr>
                         </thead>
 
                         <tbody>
-                            @forelse($municipioMotores as $mMotor)
+                            @forelse($entidadMotores as $eMotor)
                             <tr>
                                 <td>{{$loop->iteration}}</td>
-                                <td>{{$mMotor->municipio->sdescripcion}}</td>
-                                <td>{{$mMotor->motor->sdescripcion}}</td>
+                                <td>{{$eMotor->estado->sdescripcion}}</td>
+                                <td>{{$eMotor->motor->sdescripcion}}</td>
                             </tr>
                         @empty
                             <tr class="odd">

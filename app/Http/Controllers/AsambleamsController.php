@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\DB;
 
 use App\Models\Minpptrassi\ConstituyenteObrera\Delegado;
+use App\Models\Minpptrassi\ConstituyenteObrera\EntidadMotor;
 use App\Models\Minpptrassi\ConstituyenteObrera\MunicipioMotor;
 use App\Models\Minpptrassi\ConstituyenteObrera\Propuestas;
 use App\Models\Minpptrassi\Public\Estado;
@@ -16,135 +17,169 @@ use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
-class AsambleamsController extends Controller
-{
-    public function index()
-    {
-        // return Auth::user()->personaRol->first()->estado->sdescripcion;
+class AsambleamsController extends Controller{
+
+    public function index(){
         $estado = Auth::user()->personaRol->first()->estado->sdescripcion ?? "Sin estado asignado";
-        
-        $municipioMotores = MunicipioMotor::where('nusuario_creacion', Auth::user()->cedula)
+
+        $entidadMotores = EntidadMotor::where('nusuario_creacion', Auth::user()->cedula)
             ->get();
         // return $municipioMotores;
-        return view('modulos.asambleams.index', compact('municipioMotores', 'estado'));
+        return view('modulos.asambleams.index', compact('entidadMotores', 'estado'));
     }
 
-    public function create()
-    {
-        $estado = Auth::user()->personaRol->first()->estado->nentidad;   
-
-        if($estado){
-            $estados = Estado::where('nenabled', 1)
-            ->where('nentidad', $estado)
+    public function create(){
+        $estados = Estado::where('nenabled', 1)
+            ->where('nentidad', Auth::user()->personaRol->first()->estado->nentidad)
             ->get();
-        } else {
-            $estados = Estado::where('nenabled', 1)
-            ->get();
-        }
-        
         $municipios = Municipio::where('nenabled', 1)->get();
         $parroquias = Parroquia::where('nenabled', 1)->get();
-        $motores = Motor::where('nenabled', 1)->get();  //27 19
+        // $motores = Motor::where('nenabled', 1)
+        // ->get();  //27 19
         $motores = Motor::where('nenabled', 1)
             ->whereNotIn('id', [27, 19])
+            ->orderBy('sdescripcion', 'asc')
             ->get();
 
         return view('modulos.asambleams.create', compact('estados', 'municipios', 'parroquias', 'motores'));
     }
 
 
-    public function store(Request $request)
-    {
-        // return $request;
+    public function store(Request $request){
+        DB::beginTransaction();
+    
         try {
-
-            $request->validate([
-                'id_munipio' => 'Municipio',
+            // Validación con manejo de errores JSON
+            $validated = $request->validate([
                 'id_estado' => 'required',
-                'ndocumento' => 'required',
                 'motor' => 'required',
-                'primer_nombre' => 'required',
-                'primer_apellido' => 'required',
-                // 'segundo_nombre' => 'required',
-                // 'segundo_apellido' => 'required',
                 'srespuesta1' => 'required',
                 'srespuesta2' => 'required',
                 'srespuesta3' => 'required',
-                'sexo' => 'required',
             ], [], [
                 'id_estado' => 'Estado',
-                'id_munipio' => 'Municipio',
-                'ndocumento' => 'Nro. de Documento',
                 'motor' => 'Motor',
-                'primer_nombre' => 'Primer Nombre',
-                'primer_apellido' => 'Primer Apellido',
-                'segundo_nombre' => 'Segundo Nombre',
-                'segundo_apellido' => 'Segundo Apellido',
-                'srespuesta1' => 'Respuesta 1',
-                'srespuesta2' => 'Respuesta 2',
-                'srespuesta3' => 'Respuesta 3',
-                'sexo' => 'Sexo',
+                'srespuesta1' => 'Primer Punto',
+                'srespuesta2' => 'Segundo Punto',
+                'srespuesta3' => 'Tercer Punto',
             ]);
-
+    
             $personas = json_decode($request->personas, true);
-
-            if (count($personas) < 3) {
-                return redirect()->route('asambleams.create')->with('error', 'Se deben registrar 3 delegados');
+    
+            // Validar que personas sea un array válido
+            // if (empty($personas) || !is_array($personas)) {
+            //     return response()->json([
+            //         'success' => false,
+            //         'message' => 'Debe registrar al menos un delegado.',
+            //         'errors' => ['personas' => ['Debe registrar al menos un delegado.']]
+            //     ], 422);
+            // }
+    
+            if($request->motor == 37 && $request->id_estado == 70000){
+                if (count($personas) > 22) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Solo puedes cargar máximo 22 delegados para este estado y motor seleccionado.',
+                        'errors' => ['personas' => ['Solo puedes cargar máximo 22 delegados para este estado y motor seleccionado.']]
+                    ], 422);
+                }
+            } else if (count($personas) < 3) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Se deben registrar 3 delegados.',
+                    'errors' => ['personas' => ['Se deben registrar 3 delegados.']]
+                ], 422); 
+            } else if (count($personas) > 3) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Solo se puede registrar un máximo de 3 delegados.',
+                    'errors' => ['personas' => ['Solo se puede registrar un máximo de 3 delegados.']]
+                ], 422); 
             }
-
-
-            $municipioMotor = new MunicipioMotor();
-            $municipioMotor->nmunicipio = $request->id_municipio;
-            $municipioMotor->id_motor = $request->motor;
-            $municipioMotor->nusuario_creacion = Auth::user()->cedula;
-            $municipioMotor->dfecha_creacion = now();
-            $municipioMotor->save();
-
-            // $delegado = new Delegado();
-            // $delegado->ndocumento = $request->ndocumento;
-            // $delegado->sprimer_nombre = $request->primer_nombre;
-            // $delegado->sprimer_apellido = $request->primer_apellido;
-            // $delegado->ssegundo_nombre = $request->ssegundo_nombre;
-            // $delegado->ssegundo_apellido = $request->segundo_apellido;
-            // $delegado->dfecha_nacimiento = $request->fechanac;
-            // $delegado->ssexo = $request->sexo;
-            // $delegado->nusuario_creacion = Auth::user()->cedula;
-            // $delegado->dfecha_creacion = now();
-            // $delegado->save();
-
-            // 🔎 Decodificar las personas
-
-
+    
+            // Validar que no exista un EntidadMotor con el mismo Estado y Motor
+            $existe = EntidadMotor::where('nentidad', $request->id_estado)
+                ->where('id_motor', $request->motor)
+                ->exists();
+    
+            if ($existe) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Ya existe un registro para este Estado con el mismo Motor.',
+                    'errors' => ['motor' => ['Ya existe un registro para este Estado con el mismo Motor.']]
+                ], 422);
+            }
+    
+            // Validar que los delegados registrados no estén en la base de datos
+            $documentos = collect($personas)->pluck('documento');
+            $existen = Delegado::whereIn('ndocumento', $documentos)->pluck('ndocumento');
+    
+            if ($existen->isNotEmpty()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'El/Los siguientes delegados ya están registrados: ' . $existen->join(', '),
+                    'errors' => ['personas' => ['El/Los siguientes delegados ya están registrados: ' . $existen->join(', ')]]
+                ], 422);
+            }
+    
+            // Crear EntidadMotor
+            $entidadMotor = EntidadMotor::create([
+                'nentidad' => $request->id_estado,
+                'id_motor' => $request->motor,
+                'nusuario_creacion' => Auth::user()->cedula,
+                'dfecha_creacion' => now(),
+            ]);
+    
+            // Crear Delegados
             foreach ($personas as $p) {
-                $delegado = new Delegado();
-                $delegado->ndocumento = $p['documento'];
-                $delegado->sprimer_nombre = $p['primer_nombre'];
-                $delegado->ssegundo_nombre = $p['segundo_nombre'];
-                $delegado->sprimer_apellido = $p['primer_apellido'];
-                $delegado->ssegundo_apellido = $p['segundo_apellido'];
-                $delegado->ssexo = $p['sexo'];
-                $delegado->id_municipio_motor = $municipioMotor->id_municipio_motor;
-                $delegado->nusuario_creacion = Auth::user()->cedula;
-                $delegado->dfecha_creacion = now();
-                $delegado->save();
+                $entidadMotor->delegados()->create([
+                    'ndocumento' => $p['documento'],
+                    'sprimer_nombre' => $p['primer_nombre'],
+                    'ssegundo_nombre' => $p['segundo_nombre'],
+                    'sprimer_apellido' => $p['primer_apellido'],
+                    'ssegundo_apellido' => $p['segundo_apellido'],
+                    'ssexo' => $p['sexo'],
+                    'dfecha_nacimiento' => $p['fechanac'] ? $p['fechanac'] : null,
+                    'nusuario_creacion' => Auth::user()->cedula,
+                    'dfecha_creacion' => now(),
+                ]);
             }
-
-
-            $propuestas = new Propuestas();
-            $propuestas->srespuesta1 = $request->srespuesta1;
-            $propuestas->srespuesta2 = $request->srespuesta2;
-            $propuestas->srespuesta3 = $request->srespuesta3;
-            $propuestas->id_municipio_motor = $municipioMotor->id_municipio_motor;
-            $propuestas->nusuario_creacion = Auth::user()->cedula;
-            $propuestas->dfecha_creacion = now();
-            $propuestas->save();
-
-            return redirect()->route('inicio')->with('success', 'Datos guardados con éxito.');
+    
+            // Crear Propuesta
+            $entidadMotor->propuesta()->create([
+                'srespuesta1' => $request->srespuesta1,
+                'srespuesta2' => $request->srespuesta2,
+                'srespuesta3' => $request->srespuesta3,
+                'nusuario_creacion' => Auth::user()->cedula,
+                'dfecha_creacion' => now(),
+            ]);
+    
+            DB::commit();
+    
+            return response()->json([
+                'success'  => true,
+                'message'  => 'Datos guardados con éxito.',
+                'redirect' => route('inicio')
+            ], 201);
+            
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            DB::rollBack();
+            
+            return response()->json([
+                'success' => false,
+                'message' => 'Error de validación',
+                'errors' => $e->errors()
+            ], 422);
+            
         } catch (Exception $e) {
-            return redirect()->route('asambleams.create')->with('error', 'Error: ' . $e->getMessage());
+            DB::rollBack();
+    
+            return response()->json([
+                'success' => false,
+                'message' => 'Error: ' . $e->getMessage()
+            ], 500);
         }
     }
-
 
 
     public function getVocero(Request $request)

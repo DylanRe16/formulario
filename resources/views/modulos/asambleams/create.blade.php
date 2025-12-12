@@ -1,6 +1,6 @@
 @extends('adminlte::page')
 @include('layouts.extenciones')
-@section('title', 'AMS - Registrar')
+@section('title', 'AES - Registrar')
 @section('body_class', 'page-cnconstituyente')
 
 {{-- @section('plugins.Datatables', true)
@@ -10,32 +10,20 @@
 @section('content')
 
     <style>
-        .dataTables_length {
+        .dataTables_length, .dataTables_info, #myTable_filter, .pagination, .dataTables_empty {
             display: none;
-        }
-
-        #myTable_filter {
-            display: none;
-        }
-
-        .pagination {
-            display: none;
-        }
-
-        .dataTables_empty {
-            display: none;   
         }
     </style>
 
     @include('layouts.alertas')
 
     <div class="container d-flex justify-content-center align-items-stretch flex-column p-4">
-    <form action="{{route('asambleams.store')}}" method="post" id="form-ams">
+    <form method="post" id="form-ams">
         @csrf
         <div class="row">
             <div class="col-md-12 d-flex justify-content-between">
                 <div class="link-secondary">
-                    <h4 class="font-weight-bold">Asamblea Municipal Sectorial > Registrar </h4>
+                    <h4 class="font-weight-bold">Asamblea Estadal Sectorial > Registrar </h4>
                 </div>
                 <div class="requerido fs-6 fw-normal">Campos obligatorios (*)</div>
             </div>
@@ -76,7 +64,7 @@
 
                         </div>
 
-                        <div class="col-md-4">
+                        <div class="col-md-4" style="display: none;">
                             <div class="link-secondary">Municipio<span class="requerido">*</span></div>
                             <select class="form-control" name="id_municipio" id="municipio" data-parroquias-url="{{ url('parroquias') }}" data-selected="{{ old('id_municipio', $entidad->municipio ?? '') }}">
                                 <option value="-1" disabled selected>Seleccione el municipio</option>
@@ -100,7 +88,7 @@
     
                                 @foreach ($motores as $motor)
                                 <option value="{{ $motor->id }}"
-                                    {{-- {{ old('motor', $motor->id ?? null) == $motor->id ? 'selected' : '' }} --}}
+                                    {{ old('motor') == $motor->id ? 'selected' : '' }}
                                     >
                                     {{ $motor->sdescripcion }}
                                 </option>
@@ -115,7 +103,7 @@
 
         <div class="card card-primary ">
             <div class="card-header">
-                <h3 class="card-title font-weight-bold">Datos de Voceros y Voceras Municipales Sectoriales</h3>
+                <h3 class="card-title font-weight-bold">Datos de Voceros y Voceras Estadales Sectoriales</h3>
     
                 <div class="card-tools">
                     <!-- This will cause the card to maximize when clicked -->
@@ -133,14 +121,15 @@
                     <p class="text-danger fw-bold mb-3">Se deben registrar 3 delegados.</p>
                     <div>
                         <div class="row fs-6 d-flex align-items-end mb-4">
-                            <div class="col-md-8 d-flex">
+                            <div class="col-sm-4 ">
                                 <div class="link-secondary" style="width: 300px;">Nro. de documento <span class="requerido">*</span></div>
                                 <input type="number" class="form-control" placeholder="Nro. de documento" name="ndocumento" id="ndocumento" value="">
+                            </div>
+                            <div class="col-sm-3 mt-2">
                                 <div class=" text-center ms-3">
                                     <button type="button" class=" btn btn-guardar rounded-pill" id="btnGetPerson">Buscar</button>
                                 </div>
                             </div>
-    
                         </div>
 
 
@@ -178,10 +167,22 @@
                         </div>
 
                         <div class="row">
-                            <div class="col-md-2">
+                            <div class="col-md-3">
                                 <div class="link-secondary">Sexo<span class="requerido">*</span></div>
-                                <input type="text" class="form-control" placeholder="Sexo" name="sexo" id="sexo" value="" readonly>
+                                <select class="form-select" placeholder="Sexo" name="sexo" id="sexo" readonly>
+                                    <option value="" disabled>Sexo</option>
+                                    <option value="M">Masculino</option>
+                                    <option value="F">Femenino</option>
+                                </select>
+                                <input type="hidden" name="sexo" id="sexo_hidden">
+                                {{-- <input type="text" class="form-control" placeholder="Sexo" name="sexo" id="sexo" value="" readonly> --}}
                                 <input type="hidden" class="form-control" placeholder="fecha nacimiento" name="fechanac" id="fechanac" value="" readonly>
+                            </div>
+                            <div class="col-md-3" id="fechanacContainer" style="display: none;">
+                                <div class="link-secondary">Fecha de Nacimiento<span class="requerido">*</span></div>
+                                <input type="date" class="form-control" placeholder="Fecha de Nacimiento" name="fechanac" id="fechanac" value="" readonly>
+                                {{-- <input type="text" class="form-control" placeholder="Sexo" name="sexo" id="sexo" value="" readonly> --}}
+                                {{-- <input type="hidden" class="form-control" placeholder="fecha nacimiento" name="fechanac" id="fechanac" value="" readonly> --}}
                             </div>
                         </div>
 
@@ -193,7 +194,7 @@
 
 
                 <div class="table-responsive" style="min-width: 325px;">
-                    <table class="table table-bordered table-striped table-hover p-2" id="myTable">
+                    <table class="table table-bordered table-striped table-hover p-2" id="myTable" style="min-width: 320px">
                         <thead class="table-primary">
                             <tr>
                                 <th style="width: 40px;">#</th>
@@ -219,7 +220,7 @@
 
         <div class="card card-primary">
             <div class="card-header">
-                <h3 class="card-title font-weight-bold">Datos de Propuestas Asambleas Municipales Sectoriales</h3>
+                <h3 class="card-title font-weight-bold">Datos de Propuestas Asambleas Estadales Sectoriales</h3>
                 <div class="card-tools">
                     <!-- This will cause the card to maximize when clicked -->
                     <!--  <button type="button" class="btn btn-tool" data-card-widget="maximize"><i class="fas fa-expand"></i></button>-->
@@ -233,22 +234,22 @@
             <!-- /.card-header -->
             <div class="card-body">
                 <div class="row">
-                    <label class="form-label fw-normal" for="srespuesta1">Primer Punto: Organización y Renovación Profunda de la Clase Obrera</label>
-                    <textarea class="form-control" placeholder="" id="srespuesta1" name="srespuesta1"></textarea>
+                    <label class="form-label fw-normal" for="srespuesta1"><strong>Primer Punto:</strong> Organización y Renovación Profunda de la Clase Obrera</label>
+                    <textarea class="form-control" placeholder="" id="srespuesta1" name="srespuesta1">{{ old('srespuesta1')}}</textarea>
                 </div>
 
-                <div class="row">
-                    <label class="form-label fw-normal" for="srespuesta2">Segundo Punto: Plan Productivo de la Clase Obrera del sector</label>
-                    <textarea class="form-control" placeholder="" id="srespuesta2" name="srespuesta2"></textarea>
+                <div class="row mt-3">
+                    <label class="form-label fw-normal" for="srespuesta2"><strong>Segundo Punto:</strong> Plan Productivo de la Clase Obrera del sector</label>
+                    <textarea class="form-control" placeholder="" id="srespuesta2" name="srespuesta2">{{ old('srespuesta2')}}</textarea>
                 </div>
 
-                <div class="row">
-                    <label class="form-label fw-normal" for="srespuesta3">Tercer Punto: Defensa Integral de la Producción y la Patria</label>
-                    <textarea class="form-control" placeholder="" id="srespuesta3" name="srespuesta3"></textarea>
+                <div class="row mt-3">
+                    <label class="form-label fw-normal" for="srespuesta3"><strong>Tercer Punto:</strong> Defensa Integral de la Producción y la Patria</label>
+                    <textarea class="form-control" placeholder="" id="srespuesta3" name="srespuesta3">{{ old('srespuesta3')}}</textarea>
                 </div>
 
                 <div class="text-center">
-                    <button class="btn btn-primary w-25 my-4 rounded-pill">Guardar</button>
+                    <button class="btn btn-primary w-25 my-4 rounded-pill" id="btnGuardarEM">Guardar</button>
                 </div>
             </div>
             <!-- /.card-body -->
@@ -264,44 +265,12 @@
 
     <script>
         // const urlBaseEmpresa = "{{ url('cnconstituyente/getCompany') }}";
-        const urlBasePersona = "{{ url('ams/getVocero') }}";
+        const urlBasePersona = "{{ url('aes/getVocero') }}";
+        const urlBaseEntidadMotor = "{{ url('/aes/guardarRegistro') }}";
     </script>
 
     <script src="{{ asset('js/cnc/main.js') }}"></script>
 
-    <script>
-        const form = document.getElementById("miFormulario");
-
-        form.addEventListener("submit", function (e) {
-                // Validar campos obligatorios
-            const camposObligatorios = ["estado", "municipio", "motor","srespuesta1","srespuesta2","srespuesta3"];
-            let valido = true;
-            let mensajes = [];
-
-            camposObligatorios.forEach(id => {
-                const campo = document.getElementById(id);
-                if (!campo.value.trim()) {
-                    valido = false;
-                    mensajes.push(`El campo ${id} es obligatorio`);
-                    campo.classList.add("is-invalid"); // opcional: marcar en rojo
-                } else {
-                    campo.classList.remove("is-invalid");
-                }
-            });
-
-            if (!valido) {
-                e.preventDefault(); // detener envío
-                alert(mensajes.join("\n"));
-                return;
-            }
-
-            // Guardar el array en el input oculto
-            document.getElementById("personasInput").value = JSON.stringify(personas);
-
-            console.log("Enviando personas:", personas); // para verificar
-        });
-
-    </script>
 @endsection
 
 

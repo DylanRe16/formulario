@@ -8,16 +8,16 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::middleware('auth')->group(function () {
-    Route::get('/reportes', [AsambleamsController::class, 'report'])->name('asambleams.report');
+    // Route::get('/reportes', [AsambleamsController::class, 'report'])->name('asambleams.report');
     // Route::get('/cnconstituyente', function () {
     //     return view('modulos.cnconstituyente.index');
     // })->name('cnconstituyente-index');
 
 
-    Route::get('/ams/registrar', [AsambleamsController::class, 'create'])->name('asambleams.create');
-    Route::get('/ams/getVocero', [AsambleamsController::class, 'getVocero'])->name('asambleams.getVocero');
+    Route::get('/aes/registrar', [AsambleamsController::class, 'create'])->name('asambleaes.create');
+    Route::get('/aes/getVocero', [AsambleamsController::class, 'getVocero'])->name('asambleaes.getVocero');
 
-    Route::post('/ams/guardarRegistro', [AsambleamsController::class, 'store'])->name('asambleams.store');
+    Route::post('/aes/guardarRegistro', [AsambleamsController::class, 'store'])->name('asambleaes.store');
 
 
 

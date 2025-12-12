@@ -30,6 +30,14 @@
         outline: 0;
         box-shadow: 0 0 0 .25rem rgba(13, 110, 253, .25);
     }
+
+    .span-control {
+        transition: all 0.4s ease;
+        border: none;
+        margin-left: 20px;
+        border-bottom: 1px solid #007bff;
+        border-radius: 12px;
+    }
 </style>
 
 <div class="container d-flex align-items-center">
@@ -42,7 +50,7 @@
             <div class="text-center h1 mb-4">
 
                 <div class="font-weight-bold text-primary p-1">
-                    <h4 style="font-size: calc(1.300rem + 0.3vw);" class="fw-bold fs-3">Asamblea Municipal Sectorial</h4>
+                    <h4 style="font-size: calc(1.300rem + 0.3vw);" class="fw-bold fs-3">Asamblea Estadal Sectorial</h4>
                 </div>
 
                 <div class="p-1" style="color: #004B9D;">
@@ -101,7 +109,7 @@
                             id="password"
 
                             required>
-                        <span>
+                        <span class="input-group-text span-control">
                             <i class="bi bi-eye-slash"></i>
                         </span>
                     </div>

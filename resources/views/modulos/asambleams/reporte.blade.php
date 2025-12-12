@@ -133,6 +133,7 @@ $base64_string = 'data:image/png;base64,' . base64_encode($image_data);
             '#7FDBFF', // Celeste
             '#00A79D', // Cian Oscuro
             '#85144b', // Granate/Borgoña
+                                        <th>E
             '#3D9970', // Verde Oliva
             '#F012BE', // Magenta
             '#001f3f', // Azul Marino

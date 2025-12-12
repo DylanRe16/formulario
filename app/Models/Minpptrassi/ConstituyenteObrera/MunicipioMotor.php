@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class MunicipioMotor extends Model{
     protected $connection = 'bd4';
-    protected $table = 'constituyente_obrera.tb_municipio_motor';
+    protected $table = 'constituyente_obrera_estadal.tb_municipio_motor';
     protected $primaryKey = 'id_municipio_motor';
     public $timestamps = false;
 
