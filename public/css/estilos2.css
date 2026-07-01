@@ -5,7 +5,7 @@
 }
 
 body {
-    background-image: url("../img/fondo.png");
+    background-image: url("../img/fondoa.png");
     background-color: #dddddd !important;
     background-size: contain; /* 👈 Ajusta la imagen completa sin recortar */
     background-repeat: no-repeat;

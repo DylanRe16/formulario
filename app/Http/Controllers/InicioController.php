@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Persona;
 use App\Models\Siglas;
+use App\Models\Tb_sesion;
 use Illuminate\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
@@ -28,75 +29,51 @@ class InicioController extends Controller
     /**
      * Intenta autenticar al usuario CON CONEXIÓN DIRECTA A BD2 Y EXTRAE LOS NOMBRES.
      */
+    /**
+     * Intenta autenticar al usuario CON CONEXIÓN DIRECTA A BD2 Y EXTRAE LOS NOMBRES.
+     */
     public function store(Request $request)
     {
-
-        // Validar los datos de entrada
+        // 1. Validaciones de entrada
         $request->validate([
-            'ced_afiliado' => 'required|numeric|digits_between:6,9',
-
-            'password' => 'required'
-        ], [
-            'ced_afiliado.required' => 'El :attribute es requerido',
-            'ced_afiliado.numeric' => 'El :attribute debe ser numérico',
-
-            'password.required' => 'La :attribute es requerida',
-        ], [
-            'ced_afiliado' => 'Nro. de Documento',
-
-            'password' => 'Contraseña',
+            'num_inspectoria' => 'required',
+            'password'        => 'required'
         ]);
 
-        $nacionalidad = $request->input('nacionalidad');
-        $cedula = $request->input('ced_afiliado');
-        $password = $request->password;
+        $num_inspectoria = $request->input('num_inspectoria');
+        $password = $request->input('password');
 
-        // Log::info("Intentando autenticar usuario con nacionalidad: $nacionalidad y cédula: $cedula");
-
-        $user = Siglas::where('cedula', $cedula)
-            //->where('snacionalidad', 'LIKE', "%$nacionalidad%")
+        // 2. Buscamos al inspector vinculando su Inspectoría y el Estado
+        $inspectorData = Tb_sesion::where('unidad_sust_scodreg', $num_inspectoria)
             ->first();
 
-        // Verificar si el usuario existe
-        if (!$user) {
-            // Log::warning("Usuario no encontrado con cédula: $cedula y nacionalidad: $nacionalidad");
-            return redirect()->back()->with('error', 'Usuario no encontrado, por favor verifique su cédula y nacionalidad')->withInput();
+        if (!$inspectorData) {
+            return redirect()->back()->with('error', 'ID de Inspectoría no encontrado o no tiene datos asociados');
         }
 
-
-        Log::info('Resultado de consulta:', ['user' => $user]);
-        //return $user;
-
-        // Verificar la contraseña
-        if (is_null($user->sclave)) {
-            return redirect()
-                ->route('registro-index', ['cedula' => $user->cedula])
-                ->with([
-                    'error'        => 'Por favor cree una nueva contraseña',
-                ])
-            ;
+        // 3. Validar contraseña MD5 contra tb_inspectores
+        if (!Hash::check($password, $inspectorData->sclave)) {
+            return redirect()->back()->with('error', 'Contraseña incorrecta');
         }
-        // return $password."<br>". Hash::make($password)."<br>". Hash::make($user->sclave);
-        if (!Hash::check($password, $user->sclave)) {
-            // Log::warning("Contraseña incorrecta para usuario con cédula: $cedula");
-            return redirect()->back()->with('error', 'Contraseña incorrecta, por favor intente nuevamente')->withInput();
-        }
-        $verificar_rol = DB::connection('bd4')->table('personales_rol')->where('personales_cedula', $user->cedula)->whereIn('rol_id', [61, 62])->get();
-        //return $verificar_rol;
 
-        if (!$verificar_rol) {
-            return redirect()->back()->with('error', 'El usuario no tiene un rol asignado, por favor contacte al administrador')->withInput();
+        // 4. Validar si está habilitado
+        if (isset($inspectorData->benabled) && !$inspectorData->benabled) {
+            return redirect()->back()->with('error', 'El inspector está deshabilitado');
         }
-        // Autenticar al usuario
-        Auth::login($user);
 
-        // Regenerar sesión
+        // 6. Autenticación oficial de Laravel
+        Auth::login($inspectorData);
+
+        // --- MODIFICACIÓN: GUARDAMOS EL CÓDIGO EN SESIÓN ---
+        // Esto es lo que permite que tu ExpedienteController lo recupere
+        Session::put('codigo_inspectoria', $num_inspectoria);
+        // ----------------------------------------------------
+
         $request->session()->regenerate();
 
-        // Respuesta de éxito
+        // 8. Redirigir al inicio oficial
         return redirect()->route('inicio');
     }
-
     /**
      * Cierra la sesión del usuario.
      */

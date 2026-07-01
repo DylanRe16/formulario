@@ -1,0 +1,15 @@
+{
+    "plugins": ["prettier-plugin-blade"],
+    "semi": true,
+    "singleQuote": true,
+    "tabWidth": 4,
+    "overrides": [
+        {
+            "files": "*.blade.php",
+            "options": {
+                "parser": "blade"
+            }
+        }
+    ]
+}
+   

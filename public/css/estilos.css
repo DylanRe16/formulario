@@ -13,6 +13,7 @@
         "article" 1fr
         "footer" 75px;
 }
+/* Clase base para la animación */
 
 header {
     grid-area: header;
@@ -66,7 +67,6 @@ body.page-ccombatiente .opciones-ccombatiente {
     border-radius: 12px;
     /*     background-color: #bababa29; */
 }
-
 
 .buttom {
     width: 75%;
@@ -241,7 +241,7 @@ table{
     border: 3px solid rgb(35, 96, 249);
 }
 tbody{
-    border-color: none; 
+    border-color: none;
     border-style: none;
     border-width: none;
 } */

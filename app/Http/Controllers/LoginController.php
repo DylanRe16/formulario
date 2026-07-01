@@ -23,31 +23,35 @@ class LoginController extends Controller
      */
     public function store(Request $request)
     {
-        $nacionalidad = $request->input('nacionalidad');
-        $cedula = $request->input('ced_afiliado');
+        // Capturamos el nuevo campo del formulario y la contraseña
+        $num_inspectoria = $request->input('num_inspectoria');
         $password = $request->input('password');
-
-        $user = DB::connection('bd2')
-            ->table('public.tb_persona')
-            ->where('snacionalidad', $nacionalidad)
-            ->where('ndocumento', $cedula)
+        
+        // Ajustado a la tabla diagnostico_inspectoria.tb_inspectoria
+        $user = DB::connection('bd4')
+            ->table('diagnostico_inspectoria.tb_inspectoria')
+            ->where('id_inspectoria', $num_inspectoria) // Buscamos por ID de inspectoría
             ->first();
 
-        if ($user && Hash::check($password, $user->sclave)) {
-            // Autenticación exitosa
-            Session::put($this->sessionKey, $user->id_persona);
+        // Verificamos si existe, si está habilitado y la contraseña
+        // Nota: Asegúrate de que el campo de la clave en tb_inspectoria se llame 'sclave' 
+        // o cámbialo por el nombre correcto de esa tabla (ej. 'password')
+        if ($user && $user->benabled && Hash::check($password, $user->sclave)) {
+            
+            // Autenticación exitosa - Guardamos el ID de la inspectoría en sesión
+            Session::put($this->sessionKey, $user->id_inspectoria);
 
             $request->session()->regenerate();
 
             return response()->json([
                 'success' => true,
-                'redirect' => route('inicio') // Redirige a la ruta nombrada 'inicio'
+                'redirect' => route('inicio')
             ]);
 
         } else {
             return response()->json([
                 'success' => false,
-                'message' => 'Credenciales inválidas'
+                'message' => 'Número de inspectoría o credenciales inválidas'
             ], 401);
         }
     }

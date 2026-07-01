@@ -32,9 +32,23 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-
+Route::get('/vistas', function () {
+    return view('modulos.users.inicio');
+})->name('index-inicio');
     // Página inicio
-    Route::get('/aes', [AsambleamsController::class, 'index'])->name('inicio');
+    Route::get('/inicio', [AsambleamsController::class, 'index'])->name('inicio');
+    Route::get('/inicio-2', [AsambleamsController::class, 'index2'])->name('inicio-2');
+    Route::get('/inicio-3', [AsambleamsController::class, 'index3'])->name('inicio-3');
+    Route::get('/inicio-4', [AsambleamsController::class, 'index4'])->name('inicio-4');
+    Route::post('/inicio-4/enviar', [AsambleamsController::class, 'store4'])->name('inicio-4-formulario');
+    Route::get('/vista-inicio', [AsambleamsController::class, 'view'])->name('vista-inicio');
+    // Cambia esto:
+    // Route::post('inicio/busqueda', [AsambleamsController::class, 'store']);
+
+    // Por esto:
+    Route::match(['get', 'post'], 'inicio/busqueda', [AsambleamsController::class, 'store'])->name('inicio-buscar-responsable');
+
+    Route::post('/inicio/guardar', [AsambleamsController::class, 'create'])->name('inicio-guardar');
 
     // Contraseña
 
@@ -86,3 +100,5 @@ require __DIR__ . '/almacen.php';
 require __DIR__ . '/ccombatiente.php';
 require __DIR__ . '/cnconstituyente/web.php';
 require __DIR__ . '/asambleams.php';
+require __DIR__ . '/expediente.php';
+require __DIR__ . '/reinsercio_laboral.php';

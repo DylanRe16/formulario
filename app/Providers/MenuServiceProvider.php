@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Auth;
 
 class MenuServiceProvider extends ServiceProvider
 {
-    public function boot()
+    /*   public function boot()
     {
         $this->app['events']->listen(BuildingMenu::class, function (BuildingMenu $event) {
 
@@ -45,5 +45,5 @@ class MenuServiceProvider extends ServiceProvider
                 ]);
             }
         });
-    }
+    } */
 }

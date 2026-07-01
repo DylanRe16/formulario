@@ -69,7 +69,7 @@ return [
     |
     */
 
-    'logo' => '<b>AES</b>',
+    'logo' => '<b>DII</b>',
     // 'logo_img' => 'vendor/adminlte/dist/img/AdminLTELogo.png',
     // 'logo_img_class' => 'brand-image img-circle elevation-3',
     // 'logo_img_xl' => null,
@@ -343,136 +343,21 @@ return [
         //     'url' => 'perfil',
         // ],
 
-        /* [
-            'text' => 'multilevel',
-            'icon' => 'fas fa-fw fa-share',
-            'submenu' => [
-                [
-                    'text' => 'level_one',
-                    'url' => '#',
-                ],
-                [
-                    'text' => 'level_one',
-                    'url' => '#',
-                    'submenu' => [
-                        [
-                            'text' => 'level_two',
-                            'url' => '#',
-                        ],
-                        [
-                            'text' => 'level_two',
-                            'url' => '#',
-                            'submenu' => [
-                                [
-                                    'text' => 'level_three',
-                                    'url' => '#',
-                                ],
-                                [
-                                    'text' => 'level_three',
-                                    'url' => '#',
-                                ],
-                            ],
-                        ],
-                    ],
-                ],
-                [
-                    'text' => 'level_one',
-                    'url' => '#',
-                ],
-            ],
-        ], */
-        ['header' => 'MODULO'],
-        // [
-        //     'text' => 'C.Combatiente',
-        //     'url' => '/ccombatiente',
-        //     'icon' => 'fas fa-fw bi-person-arms-up',
-        // ],
-
-        // [
-        //     'text' => 'Registrar',
-        //     'topnav' => true,
-        //     'icon' => 'fas fa-fw',
-        //     'classes' => 'opciones-ccombatiente',
-        //     'url'  => '/ccombatiente/registrar',
-        //     /* 'submenu' => [
-        //         [
-        //             'text' => 'Registrar',
-        //             'url'  => '/ccombatiente/registrar',
-        //         ],
-        //         [
-        //             'text' => 'Reportes',
-        //             'url'  => 'ccombatiente-reportes',
-        //         ],
-        //     ], */
-        // ],
-        // [
-        //     'text' => 'Reportes',
-        //     'topnav' => true,
-        //     'icon' => 'fas fa-fw',
-        //     'classes' => 'opciones-ccombatiente',
-        //     'url'  => '/ccombatiente/reporte',
-        // ],
-        // [
-        //     'text' => 'Mantenimiento',
-        //     'topnav' => true,
-        //     'url' => '#ccombatiente-mantenimiento',
-
-        //     'icon' => 'fas fa-fw',
-        //     'classes' => 'opciones-ccombatiente',
-        //     'submenu' => [
-        //         [
-        //             'text' => 'Catalogos',
-        //             'icon' => 'fas fa-fw',
-        //             'classes' => 'opciones-ccombatiente',
-        //             'submenu' => [
-        //                 [
-        //                     'text' => 'Comuna',
-        //                     'url'  => '/ccombatiente/mantenimiento/catalogos/comunas',
-        //                     'icon' => 'fas fa-fw',
-        //                 ],
-        //                 [
-        //                     'text' => 'Rango',
-        //                     'url'  => '/ccombatiente/mantenimiento/catalogos/registro-rango',
-        //                     'icon' => 'fas fa-fw',
-        //                 ],
-        //             ],
-        //         ],
-        //         [
-        //             'text' => 'Usuarios',
-        //             'url'  => '/ccombatiente/mantenimiento/usuarios',
-        //             'icon' => 'fas fa-fw',
-        //         ],
-        //     ]
-        // ],
-
-
-
-        /*  [
-            'text' => 'Almacén',
-            'url' => '/almacen',
-            'icon' => 'fas fa-fw fa-lock',
-        ], */
-        /*  [
-            'text' => 'important',
-            'icon_color' => 'red',
-            'url' => '#',
-        ],
+        
+        ['header' => 'MÓDULO'],
+        
         [
-            'text' => 'warning',
-            'icon_color' => 'yellow',
-            'url' => '#',
-        ],
-        [
-            'text' => 'information',
-            'icon_color' => 'cyan',
-            'url' => '#',
-        ], */
-
-        [
-            'text' => 'Asamblea E. S.',
-            'url' => '/aes',
+            'text' => 'Diagnóstico Institucional',
+            'url' => '/diagnostico/vista',
             'icon' => 'bi bi-buildings-fill',
         ],
+
+        [
+            'text' => 'Inventario Expediente',
+            'url' => '/expediente', 
+            'icon' => 'bi bi-file-earmark-text-fill',
+        ],
+
         // [
         //     'text' => 'Reportes',
         //     'url' => '/reportes',

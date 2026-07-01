@@ -59,4 +59,30 @@
         }
     });
 </script>
+<script>
+    document.addEventListener('keydown', function(e) {
+        // Bloquea el guion (-) y la letra 'e' (exponencial) en inputs de tipo number
+        if (e.target.type === 'number' && (e.key === '-' || e.key === 'e' || e.key === '+')) {
+            e.preventDefault();
+        }
+    });
+
+    document.addEventListener('input', function(e) {
+        // Si el usuario pega un número negativo, lo limpia
+        if (e.target.type === 'number') {
+            if (e.target.value < 0) {
+                e.target.value = '';
+            }
+        }
+    });
+</script>
+<script>
+    document.addEventListener('input', function (e) {
+        // Seleccionamos si es un input de texto (sin tipo especificado o type="text") o un textarea
+        if (e.target.tagName === 'TEXTAREA' || (e.target.tagName === 'INPUT' && e.target.type === 'text')) {
+            // Convertimos el valor actual a mayúsculas
+            e.target.value = e.target.value.toUpperCase();
+        }
+    });
+</script>
 @endpush

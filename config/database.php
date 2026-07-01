@@ -138,9 +138,10 @@ return [
             'charset' => env('DB_CHARSET', 'utf8'),
             'prefix' => '',
             'prefix_indexes' => true,
-            'search_path' => 'public',
+            'search_path' => 'public, inventario_expediente',
             'sslmode' => 'prefer',
         ],
+
 
         'bd5' => [
             'driver' => 'pgsql',
@@ -156,6 +157,8 @@ return [
             'search_path' => 'public',
             'sslmode' => 'prefer',
         ],
+
+
         'sigefirrhh' => [
             'driver' => 'pgsql',
             'url' => env('DB_URL'),
@@ -168,6 +171,22 @@ return [
             'prefix' => '',
             'prefix_indexes' => true,
             'search_path' => 'public',
+            'sslmode' => 'prefer',
+        ],
+
+
+        'bd7' => [
+            'driver' => 'pgsql',
+            'url' => env('DB_URL'),
+            'host' => env('SEPTIMA_DB_HOST', '127.0.0.1'),
+            'port' => env('SEPTIMA_DB_PORT', '5432'),
+            'database' => env('SEPTIMA_DB_DATABASE', 'minpptrasse'),
+            'username' => env('SEPTIMA_DB_USERNAME', 'postgres'),
+            'password' => env('SEPTIMA_DB_PASSWORD', 'postgres'),
+            'charset' => env('DB_CHARSET', 'utf8'),
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'search_path' => 'public,rnee', // Esquemas configurados
             'sslmode' => 'prefer',
         ],
 

@@ -309,7 +309,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Reordenar numeración
             [...tableBody.rows].forEach((r, i) => {
-                r.cells[0].textContent = i + 1;
+                r.cells[0].textContent = i;
             });
 
             console.log("Personas después de eliminar:", personas);

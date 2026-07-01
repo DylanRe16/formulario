@@ -50,7 +50,7 @@
             <div class="text-center h1 mb-4">
 
                 <div class="font-weight-bold text-primary p-1">
-                    <h4 style="font-size: calc(1.300rem + 0.3vw);" class="fw-bold fs-3">Asamblea Estadal Sectorial</h4>
+                    <h4 style="font-size: calc(1.300rem + 0.3vw);" class="fw-bold fs-3">Diagnóstico Institucional por Inspectoría</h4>
                 </div>
 
                 <div class="p-1" style="color: #004B9D;">
@@ -82,19 +82,19 @@
             <form method="POST" action="{{ route('ingresar') }}">
                 @csrf
                 <div class="row fs-6 px-3">
-                    <div class="form-label" style="color: #004B9D;">Documento de Identidad <span class="requerido">*</span></div>
+                    <div class="col-md-6"><div class="form-label" style="color: #004B9D;">Nro. de Inspectoría <span class="requerido">*</span></div>
                     <div class="input-group mb-3">
-                        <select class="select" id="nacionalidad" name="nacionalidad">
-                            <option value="V" {{ old('nacionalidad') == 'V' ? 'selected' : '' }}>V</option>
-                            <option value="E" {{ old('nacionalidad') == 'E' ? 'selected' : '' }}>E</option>
-                            <option value="P" {{ old('nacionalidad') == 'P' ? 'selected' : '' }}>P</option>
-                        </select>
-                        <span style="width: 10px; "></span>
-                        <input type="text" class="form-control" id="num_cedula" name="ced_afiliado" placeholder="Nro. del documento" maxlength="8" value="{{ old('ced_afiliado') }}" required>
-                    </div>
+                        <input type="text" class="form-control" id="num_inspectoria" name="num_inspectoria" placeholder="Ingrese..." value="{{ old('num_inspectoria') }}" required>
+                    </div></div>
+                    <div class="col-md-6"> <div class="form-label" style="color: #004B9D;">Nro. de documento <span class="requerido">*</span></div>
+                    <div class="input-group mb-3">
+                <input type="text" class="form-control" id="num_documento" name="num_documento" placeholder="Ingrese..." value="{{ old('num_documento') }}" required>
+
+  </div>   </div>
+                    
+                
+                   
                 </div>
-
-
 
                 <div class="row fs-6 px-3">
                     <div class="fs-6 form-label" style="color: #004B9D;">Contraseña <span class="requerido">*</span></div>
@@ -104,7 +104,7 @@
                             type="password"
                             class="form-control"
                             title="Contraseña"
-                            placeholder="Ingrese su Contraseña *"
+                            placeholder="Ingrese..."
                             name="password"
                             id="password"
 
@@ -120,7 +120,7 @@
                 <div class="row">
                     <div class="col-sm-2"></div>
                     <div class="col-sm-8 text-center">
-                        <button type="submit" class="btn btn-guardar fw-bold rounded-pill">Iniciar</button>
+                        <button type="submit" class="btn btn-guardar fw-bold">Iniciar</button>
                     </div>
                     <div class="col-sm-2"></div>
                 </div>
